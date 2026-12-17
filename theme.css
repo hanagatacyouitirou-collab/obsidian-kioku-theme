@@ -124,11 +124,12 @@
 }
 
 /* --- 文字の太さ ------------------------------------------------
-   標準より一段ずつ細くしている。和文ゴシック（ヒラギノ角ゴ）は
-   W3=300 / W6=600 の実体があるので、合成せずきれいに細くなる。 */
+   本文は標準より二段細く、見出しは一段細くしている。和文ゴシック
+   （ヒラギノ角ゴ）は W2=200 / W6=600 の実体があるので、合成せず
+   きれいに細くなる。 */
 .theme-dark {
-  --font-weight: 300;            /* 本文（標準は 400） */
-  --table-text-weight: 300;      /* 表の中も本文に揃える */
+  --font-weight: 200;            /* 本文（標準は 400） */
+  --table-text-weight: 200;      /* 表の中も本文に揃える */
   --inline-title-weight: 600;    /* 表題（標準は 700） */
   --h1-weight: 600;
   --h2-weight: 600;
@@ -155,4 +156,59 @@
   background-size: 2px 60%;
   background-position: left center;
   background-repeat: no-repeat;
+}
+
+/* ファイル一覧も本文と同じ細さにする（標準は 400） */
+.theme-dark .nav-file-title,
+.theme-dark .nav-folder-title {
+  font-weight: 200;
+}
+
+/* --- 行間と本文の幅 --------------------------------------------
+   日本語に合わせて行間を広げる。 */
+.theme-dark {
+  --file-line-width: 800px;      /* 本文の幅の上限（標準は 700px） */
+}
+.theme-dark .markdown-source-view.mod-cm6 .cm-scroller,
+.theme-dark .markdown-rendered {
+  --line-height-normal: 1.75;    /* 行間（標準は 1.5） */
+  line-height: var(--line-height-normal);
+}
+
+/* --- 文字間 ----------------------------------------------------
+   本文（編集画面・閲覧画面）の字と字の間を少しだけ詰める。
+   Mac（ヒラギノ）だけに効かせる。Windowsの和文書体は句読点やかっこが
+   もともと詰まっているため、さらに詰めると窮屈になる。 */
+.mod-macos.theme-dark .markdown-source-view.mod-cm6 .cm-scroller,
+.mod-macos.theme-dark .markdown-rendered {
+  letter-spacing: -0.02em;
+}
+/* コードブロック（等幅の図や表）は桁がずれないよう、詰めない */
+.theme-dark .markdown-source-view.mod-cm6 .HyperMD-codeblock,
+.theme-dark .markdown-rendered pre,
+.theme-dark .markdown-rendered code {
+  letter-spacing: normal;
+}
+
+/* --- カラムの境界線 --------------------------------------------
+   左右のサイドバー・分割した画面・タブの下の線を、太字と同じ
+   深い青緑を淡くした色にする。 */
+.theme-dark {
+  --kioku-line: rgba(12, 147, 173, 0.55);  /* 太字の青緑を少し透かして淡くした色 */
+  --divider-color: var(--kioku-line);
+  --divider-color-hover: var(--kioku-cyan);
+  --tab-outline-color: var(--kioku-line);
+}
+
+/* --- 確定・進行中のボックス -------------------------------------
+   > [!確定] と書くと緑のチェック、> [!進行中] と書くと青緑の
+   クリップボードになる。色とマークは Obsidian 標準の
+   success / summary と同じものを借りている。 */
+.callout[data-callout="確定"] {
+  --callout-color: var(--callout-success);
+  --callout-icon: lucide-check;
+}
+.callout[data-callout="進行中"] {
+  --callout-color: var(--callout-summary);
+  --callout-icon: lucide-clipboard-list;
 }
